@@ -141,24 +141,10 @@ h1 {
 }
 
 .game-button.lit {
-    animation: pulse 0.5s ease-in-out;
     transform: scale(1.1);
-    box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
-}
-
-@keyframes pulse {
-    0% {
-        transform: scale(1);
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    }
-    50% {
-        transform: scale(1.15);
-        box-shadow: 0 0 40px rgba(255, 255, 255, 1);
-    }
-    100% {
-        transform: scale(1.1);
-        box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
-    }
+    box-shadow: 0 0 25px rgba(255, 255, 255, 1);
+    filter: brightness(1.3);
+    transition: all 0.1s ease;
 }
 
 .status {

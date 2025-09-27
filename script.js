@@ -16,6 +16,7 @@ class ButtonPredictionGame {
         
         // Timer tracking to prevent message conflicts
         this.messageResetTimer = null;
+        this.lightingTimer = null;
         
         // DOM elements
         this.greenButton = document.getElementById('greenButton');
@@ -55,14 +56,17 @@ class ButtonPredictionGame {
     handleButtonClick(playerChoice) {
         if (!this.isGameActive) return;
         
+        // Reset any currently lit buttons immediately
+        this.resetButtonLighting();
+        
         // Disable buttons during processing
         this.disableButtons();
         this.updateStatus('Processing...');
         
-        // Wait 0.1 seconds then reveal the result
+        // Wait 0.2 seconds then reveal the result and light up button
         setTimeout(() => {
             this.playRound(playerChoice);
-        }, 100);
+        }, 200);
     }
     
     playRound(playerChoice) {
@@ -115,10 +119,9 @@ class ButtonPredictionGame {
         this.updateStatistics();
         this.updateLastResult(actualOutcome, isCorrect);
         
-        // Re-enable buttons after 0.1 seconds for quick gameplay
-        setTimeout(() => {
-            this.enableButtons();
-        }, 100);
+        // Light up the winning button and enable buttons immediately
+        this.lightUpButton(actualOutcome);
+        this.enableButtons();
         
         // Clear any existing message reset timer
         if (this.messageResetTimer) {
@@ -135,10 +138,27 @@ class ButtonPredictionGame {
         const button = color === 'green' ? this.greenButton : this.blueButton;
         button.classList.add('lit');
         
-        // Remove the lit class after animation
-        setTimeout(() => {
+        // Clear any existing lighting timer
+        if (this.lightingTimer) {
+            clearTimeout(this.lightingTimer);
+        }
+        
+        // Remove the lit class after 0.7 seconds
+        this.lightingTimer = setTimeout(() => {
             button.classList.remove('lit');
-        }, 500);
+        }, 700);
+    }
+    
+    resetButtonLighting() {
+        // Remove lit class from both buttons immediately
+        this.greenButton.classList.remove('lit');
+        this.blueButton.classList.remove('lit');
+        
+        // Clear any existing lighting timer
+        if (this.lightingTimer) {
+            clearTimeout(this.lightingTimer);
+            this.lightingTimer = null;
+        }
     }
     
     disableButtons() {
