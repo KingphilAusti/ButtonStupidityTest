@@ -26,6 +26,10 @@ class ButtonPredictionGame {
         this.accuracyEl = document.getElementById('accuracy');
         this.avgPointsEl = document.getElementById('avgPoints');
         
+        // Last result DOM elements
+        this.lastResultSection = document.getElementById('lastResultSection');
+        this.lastResultIndicator = document.getElementById('lastResultIndicator');
+        
         // Bind event listeners
         this.greenButton.addEventListener('click', () => this.handleButtonClick('green'));
         this.blueButton.addEventListener('click', () => this.handleButtonClick('blue'));
@@ -84,6 +88,7 @@ class ButtonPredictionGame {
         // Update displays
         this.updateScore();
         this.updateStatistics();
+        this.updateLastResult(actualOutcome, isCorrect);
         
         // Re-enable buttons after 0.1 seconds
         setTimeout(() => {
@@ -149,6 +154,17 @@ class ButtonPredictionGame {
             const totalPoints = this.pointsHistory.reduce((sum, points) => sum + points, 0);
             const avgPoints = (totalPoints / this.totalClicks).toFixed(2);
             this.avgPointsEl.textContent = avgPoints;
+        }
+    }
+    
+    updateLastResult(outcome, wasCorrect) {
+        // Show the last result section after the first click
+        if (this.totalClicks >= 1) {
+            this.lastResultSection.style.display = 'block';
+            
+            // Update the indicator
+            this.lastResultIndicator.textContent = outcome.charAt(0).toUpperCase() + outcome.slice(1);
+            this.lastResultIndicator.className = outcome; // 'green' or 'blue'
         }
     }
     
