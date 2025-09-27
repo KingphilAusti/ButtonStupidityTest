@@ -176,6 +176,78 @@ h1 {
     background-color: #f8d7da;
 }
 
+.outcome-statistics {
+    margin-top: 2rem;
+    background: #f0f8ff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #17a2b8;
+}
+
+.outcome-statistics h3 {
+    color: #333;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 1.3rem;
+}
+
+.outcome-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.outcome-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.outcome-item.green-outcome {
+    border-left: 4px solid #4CAF50;
+}
+
+.outcome-item.blue-outcome {
+    border-left: 4px solid #2196F3;
+}
+
+.outcome-label {
+    font-weight: bold;
+    color: #555;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.outcome-value {
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-bottom: 0.2rem;
+}
+
+.green-outcome .outcome-value {
+    color: #4CAF50;
+}
+
+.blue-outcome .outcome-value {
+    color: #2196F3;
+}
+
+.outcome-percentage {
+    font-size: 0.8rem;
+    color: #666;
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    .outcome-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 .statistics {
     margin-top: 2rem;
     background: #f8f9fa;

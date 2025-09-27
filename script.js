@@ -10,6 +10,10 @@ class ButtonPredictionGame {
         this.correctPredictions = 0;
         this.pointsHistory = [];
         
+        // Outcome tracking (which button actually lit up)
+        this.greenOutcomes = 0;
+        this.blueOutcomes = 0;
+        
         // DOM elements
         this.greenButton = document.getElementById('greenButton');
         this.blueButton = document.getElementById('blueButton');
@@ -29,6 +33,13 @@ class ButtonPredictionGame {
         // Last result DOM elements
         this.lastResultSection = document.getElementById('lastResultSection');
         this.lastResultIndicator = document.getElementById('lastResultIndicator');
+        
+        // Outcome statistics DOM elements
+        this.outcomeStatsSection = document.getElementById('outcomeStatsSection');
+        this.greenOutcomesEl = document.getElementById('greenOutcomes');
+        this.blueOutcomesEl = document.getElementById('blueOutcomes');
+        this.greenPercentageEl = document.getElementById('greenPercentage');
+        this.bluePercentageEl = document.getElementById('bluePercentage');
         
         // Bind event listeners
         this.greenButton.addEventListener('click', () => this.handleButtonClick('green'));
@@ -61,6 +72,13 @@ class ButtonPredictionGame {
         const randomValue = Math.random();
         const actualOutcome = randomValue < 0.2 ? 'green' : 'blue';
         
+        // Track outcome statistics
+        if (actualOutcome === 'green') {
+            this.greenOutcomes++;
+        } else {
+            this.blueOutcomes++;
+        }
+        
         // Light up the winning button
         this.lightUpButton(actualOutcome);
         
@@ -87,6 +105,7 @@ class ButtonPredictionGame {
         
         // Update displays
         this.updateScore();
+        this.updateOutcomeStatistics();
         this.updateStatistics();
         this.updateLastResult(actualOutcome, isCorrect);
         
@@ -135,9 +154,27 @@ class ButtonPredictionGame {
         this.statusMessage.textContent = message;
     }
     
-    updateStatistics() {
-        // Show statistics after 5 clicks
+    updateOutcomeStatistics() {
+        // Show outcome statistics after 50 clicks
         if (this.totalClicks >= 50) {
+            this.outcomeStatsSection.style.display = 'block';
+            
+            // Update outcome values
+            this.greenOutcomesEl.textContent = this.greenOutcomes;
+            this.blueOutcomesEl.textContent = this.blueOutcomes;
+            
+            // Calculate and display percentages
+            const greenPercentage = ((this.greenOutcomes / this.totalClicks) * 100).toFixed(1);
+            const bluePercentage = ((this.blueOutcomes / this.totalClicks) * 100).toFixed(1);
+            
+            this.greenPercentageEl.textContent = `(${greenPercentage}%)`;
+            this.bluePercentageEl.textContent = `(${bluePercentage}%)`;
+        }
+    }
+    
+    updateStatistics() {
+        // Show statistics after 100 clicks
+        if (this.totalClicks >= 100) {
             this.statisticsSection.style.display = 'block';
             
             // Update statistics values
