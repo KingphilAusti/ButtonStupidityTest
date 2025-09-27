@@ -155,42 +155,45 @@ class ButtonPredictionGame {
     }
     
     updateOutcomeStatistics() {
-        // Show outcome statistics after 50 clicks
-        if (this.totalClicks >= 50) {
-            this.outcomeStatsSection.style.display = 'block';
-            
-            // Update outcome values
-            this.greenOutcomesEl.textContent = this.greenOutcomes;
-            this.blueOutcomesEl.textContent = this.blueOutcomes;
-            
-            // Calculate and display percentages
+        // Always update the values
+        this.greenOutcomesEl.textContent = this.greenOutcomes;
+        this.blueOutcomesEl.textContent = this.blueOutcomes;
+        
+        // Calculate and display percentages
+        if (this.totalClicks > 0) {
             const greenPercentage = ((this.greenOutcomes / this.totalClicks) * 100).toFixed(1);
             const bluePercentage = ((this.blueOutcomes / this.totalClicks) * 100).toFixed(1);
             
             this.greenPercentageEl.textContent = `(${greenPercentage}%)`;
             this.bluePercentageEl.textContent = `(${bluePercentage}%)`;
         }
+        
+        // Unblur outcome statistics after 50 clicks
+        if (this.totalClicks >= 50) {
+            this.outcomeStatsSection.classList.add('revealed');
+        }
     }
     
     updateStatistics() {
-        // Show statistics after 100 clicks
-        if (this.totalClicks >= 100) {
-            this.statisticsSection.style.display = 'block';
-            
-            // Update statistics values
-            this.totalClicksEl.textContent = this.totalClicks;
-            this.greenClicksEl.textContent = this.greenClicks;
-            this.blueClicksEl.textContent = this.blueClicks;
-            this.correctPredictionsEl.textContent = this.correctPredictions;
-            
-            // Calculate and display accuracy
+        // Always update the values
+        this.totalClicksEl.textContent = this.totalClicks;
+        this.greenClicksEl.textContent = this.greenClicks;
+        this.blueClicksEl.textContent = this.blueClicks;
+        this.correctPredictionsEl.textContent = this.correctPredictions;
+        
+        // Calculate and display accuracy and average points
+        if (this.totalClicks > 0) {
             const accuracy = ((this.correctPredictions / this.totalClicks) * 100).toFixed(1);
             this.accuracyEl.textContent = accuracy + '%';
             
-            // Calculate and display average points per click
             const totalPoints = this.pointsHistory.reduce((sum, points) => sum + points, 0);
             const avgPoints = (totalPoints / this.totalClicks).toFixed(2);
             this.avgPointsEl.textContent = avgPoints;
+        }
+        
+        // Unblur main statistics after 100 clicks
+        if (this.totalClicks >= 100) {
+            this.statisticsSection.classList.add('revealed');
         }
     }
     
