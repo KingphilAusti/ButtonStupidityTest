@@ -14,6 +14,9 @@ class ButtonPredictionGame {
         this.greenOutcomes = 0;
         this.blueOutcomes = 0;
         
+        // Timer tracking to prevent message conflicts
+        this.messageResetTimer = null;
+        
         // DOM elements
         this.greenButton = document.getElementById('greenButton');
         this.blueButton = document.getElementById('blueButton');
@@ -112,10 +115,20 @@ class ButtonPredictionGame {
         this.updateStatistics();
         this.updateLastResult(actualOutcome, isCorrect);
         
-        // Re-enable buttons after 0.1 seconds
+        // Re-enable buttons after 0.1 seconds for quick gameplay
         setTimeout(() => {
-            this.resetForNextRound();
+            this.enableButtons();
         }, 100);
+        
+        // Clear any existing message reset timer
+        if (this.messageResetTimer) {
+            clearTimeout(this.messageResetTimer);
+        }
+        
+        // Reset status message after 1.5 seconds to allow reading
+        this.messageResetTimer = setTimeout(() => {
+            this.resetStatusMessage();
+        }, 1500);
     }
     
     lightUpButton(color) {
@@ -217,6 +230,18 @@ class ButtonPredictionGame {
         this.enableButtons();
         this.updateStatus('Click a button to predict!');
         this.statusDiv.className = 'status';
+    }
+    
+    resetStatusMessage() {
+        // Clear the timer reference
+        this.messageResetTimer = null;
+        
+        // Only reset status message if buttons are already enabled
+        // This prevents overwriting the message if user is actively playing
+        if (!this.greenButton.disabled && !this.blueButton.disabled) {
+            this.updateStatus('Click a button to predict!');
+            this.statusDiv.className = 'status';
+        }
     }
 }
 
