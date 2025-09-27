@@ -44,6 +44,9 @@ class ButtonPredictionGame {
         // Bind event listeners
         this.greenButton.addEventListener('click', () => this.handleButtonClick('green'));
         this.blueButton.addEventListener('click', () => this.handleButtonClick('blue'));
+        
+        // Initialize last result display
+        this.initializeLastResult();
     }
     
     handleButtonClick(playerChoice) {
@@ -198,14 +201,16 @@ class ButtonPredictionGame {
     }
     
     updateLastResult(outcome, wasCorrect) {
-        // Show the last result section after the first click
-        if (this.totalClicks >= 1) {
-            this.lastResultSection.style.display = 'block';
-            
-            // Update the indicator
-            this.lastResultIndicator.textContent = outcome.charAt(0).toUpperCase() + outcome.slice(1);
-            this.lastResultIndicator.className = outcome; // 'green' or 'blue'
-        }
+        // Update the indicator with actual result
+        this.lastResultIndicator.textContent = outcome.charAt(0).toUpperCase() + outcome.slice(1);
+        this.lastResultIndicator.className = outcome; // 'green' or 'blue'
+    }
+    
+    initializeLastResult() {
+        // Show the last result section from the start with "None"
+        this.lastResultSection.style.display = 'block';
+        this.lastResultIndicator.textContent = 'None';
+        this.lastResultIndicator.className = 'none'; // grey styling
     }
     
     resetForNextRound() {
