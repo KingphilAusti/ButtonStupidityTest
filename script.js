@@ -1,0 +1,165 @@
+class ButtonPredictionGame {
+    constructor() {
+        this.score = 0;
+        this.isGameActive = true;
+        
+        // Statistics tracking
+        this.totalClicks = 0;
+        this.greenClicks = 0;
+        this.blueClicks = 0;
+        this.correctPredictions = 0;
+        this.pointsHistory = [];
+        
+        // DOM elements
+        this.greenButton = document.getElementById('greenButton');
+        this.blueButton = document.getElementById('blueButton');
+        this.scoreValue = document.getElementById('scoreValue');
+        this.statusMessage = document.getElementById('statusMessage');
+        this.statusDiv = document.querySelector('.status');
+        
+        // Statistics DOM elements
+        this.statisticsSection = document.getElementById('statisticsSection');
+        this.totalClicksEl = document.getElementById('totalClicks');
+        this.greenClicksEl = document.getElementById('greenClicks');
+        this.blueClicksEl = document.getElementById('blueClicks');
+        this.correctPredictionsEl = document.getElementById('correctPredictions');
+        this.accuracyEl = document.getElementById('accuracy');
+        this.avgPointsEl = document.getElementById('avgPoints');
+        
+        // Bind event listeners
+        this.greenButton.addEventListener('click', () => this.handleButtonClick('green'));
+        this.blueButton.addEventListener('click', () => this.handleButtonClick('blue'));
+    }
+    
+    handleButtonClick(playerChoice) {
+        if (!this.isGameActive) return;
+        
+        // Disable buttons during processing
+        this.disableButtons();
+        this.updateStatus('Processing...');
+        
+        // Wait 0.1 seconds then reveal the result
+        setTimeout(() => {
+            this.playRound(playerChoice);
+        }, 100);
+    }
+    
+    playRound(playerChoice) {
+        // Update click statistics
+        this.totalClicks++;
+        if (playerChoice === 'green') {
+            this.greenClicks++;
+        } else {
+            this.blueClicks++;
+        }
+        
+        // Generate random outcome (20% green, 80% blue)
+        const randomValue = Math.random();
+        const actualOutcome = randomValue < 0.2 ? 'green' : 'blue';
+        
+        // Light up the winning button
+        this.lightUpButton(actualOutcome);
+        
+        // Check if player was correct
+        const isCorrect = playerChoice === actualOutcome;
+        
+        // Update score and statistics
+        let pointChange = 0;
+        if (isCorrect) {
+            this.score += 1;
+            this.correctPredictions++;
+            pointChange = 1;
+            this.updateStatus(`Correct! The ${actualOutcome} button lit up. +1 point!`);
+            this.statusDiv.className = 'status correct';
+        } else {
+            this.score -= 1;
+            pointChange = -1;
+            this.updateStatus(`Wrong! The ${actualOutcome} button lit up. -1 point!`);
+            this.statusDiv.className = 'status incorrect';
+        }
+        
+        // Track points for average calculation
+        this.pointsHistory.push(pointChange);
+        
+        // Update displays
+        this.updateScore();
+        this.updateStatistics();
+        
+        // Re-enable buttons after 0.1 seconds
+        setTimeout(() => {
+            this.resetForNextRound();
+        }, 100);
+    }
+    
+    lightUpButton(color) {
+        const button = color === 'green' ? this.greenButton : this.blueButton;
+        button.classList.add('lit');
+        
+        // Remove the lit class after animation
+        setTimeout(() => {
+            button.classList.remove('lit');
+        }, 500);
+    }
+    
+    disableButtons() {
+        this.greenButton.disabled = true;
+        this.blueButton.disabled = true;
+        this.isGameActive = false;
+    }
+    
+    enableButtons() {
+        this.greenButton.disabled = false;
+        this.blueButton.disabled = false;
+        this.isGameActive = true;
+    }
+    
+    updateScore() {
+        this.scoreValue.textContent = this.score;
+        
+        // Color code the score
+        if (this.score > 0) {
+            this.scoreValue.style.color = '#28a745';
+        } else if (this.score < 0) {
+            this.scoreValue.style.color = '#dc3545';
+        } else {
+            this.scoreValue.style.color = '#007bff';
+        }
+    }
+    
+    updateStatus(message) {
+        this.statusMessage.textContent = message;
+    }
+    
+    updateStatistics() {
+        // Show statistics after 5 clicks
+        if (this.totalClicks >= 50) {
+            this.statisticsSection.style.display = 'block';
+            
+            // Update statistics values
+            this.totalClicksEl.textContent = this.totalClicks;
+            this.greenClicksEl.textContent = this.greenClicks;
+            this.blueClicksEl.textContent = this.blueClicks;
+            this.correctPredictionsEl.textContent = this.correctPredictions;
+            
+            // Calculate and display accuracy
+            const accuracy = ((this.correctPredictions / this.totalClicks) * 100).toFixed(1);
+            this.accuracyEl.textContent = accuracy + '%';
+            
+            // Calculate and display average points per click
+            const totalPoints = this.pointsHistory.reduce((sum, points) => sum + points, 0);
+            const avgPoints = (totalPoints / this.totalClicks).toFixed(2);
+            this.avgPointsEl.textContent = avgPoints;
+        }
+    }
+    
+    resetForNextRound() {
+        this.enableButtons();
+        this.updateStatus('Click a button to predict!');
+        this.statusDiv.className = 'status';
+    }
+}
+
+// Initialize the game when the page loads
+document.addEventListener('DOMContentLoaded', () => {
+    new ButtonPredictionGame();
+});
